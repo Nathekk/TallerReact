@@ -2,6 +2,76 @@
 Version de node : v26.10.0
 https://github.com/Nathekk/TallerReact-
 
+### Ejercicio 1.1
+* Limite definitivo: 430.000
+* Tiempo aproximado: entre 2-3ms aprox
+* Equipo: Windows 11
+* Navegador: Microsoft Edge
+
+### Ejercicio 1.2
+* Render App: 1
+* Cálculo de catálogo: 1
+* Catálogo: 3.398193359375 ms
+* Render Summary: 1
+* Render ProductList: 1
+* Summary | mount | 1.10 ms
+* ProductList | mount | 8.60 ms
+
+App.tsx:93 Render App: 2
+Cálculo de catálogo: 2
+Catálogo: 2.626953125 ms
+Render Summary: 2
+Render ProductList: 2
+Summary | update | 0.70 ms
+ProductList | update | 4.10 ms
+
+Render App: 3
+Cálculo de catálogo: 3
+Catálogo: 1.30712890625 ms
+Render Summary: 3
+Render ProductList: 3
+Summary | update | 0.60 ms
+ProductList | update | 4.40 ms
+
+Render App: 4
+Cálculo de catálogo: 4
+Catálogo: 4.10205078125 ms
+Render Summary: 4
+Render ProductList: 4
+Summary | update | 0.60 ms
+ProductList | update | 3.70 ms
+
+Render App: 5
+Cálculo de catálogo: 5
+Catálogo: 6.053955078125 ms
+Render Summary: 5
+Render ProductList: 5
+Summary | update | 0.60 ms
+ProductList | update | 3.20 ms
+
+Render App: 6
+Cálculo de catálogo: 6
+Catálogo: 1.369873046875 ms
+Render Summary: 6
+Render ProductList: 6
+Summary | update | 0.40 ms
+ProductList | update | 3.80 ms
+
+|Fase   | App   | calculate   | Summary  | ProductList  |
+|---|---|---|---|---|
+| Inicial  | 5  | 5  | 5  | 5  |
+| memo en ambos hijos  |   |   |   |   |
+| + useMemo  |   |   |   |   |
+| + useCallback  |   |   |   |   |
+
+| Fase  | Primer cálculo  | Tiempos de los 5 clics  | Media(ms)  |
+|---|---|---|---|
+| Inicial  | 3,39  | 2,63; 1,31; 4,10; 6,05; 1,37  | 3,09  |
+| memo  |   |   |   |
+| +useMemo  |   |   |   |
+| +useCallback  |   |   |   |
+
+
 ### Explica qué estado del padre cambia al pulsar Cambiar padre +1.
 Cambia seconds, el estado del reloj, incrementándose en una unidad por cada clic
 
@@ -12,21 +82,10 @@ Cambia seconds, el estado del reloj, incrementándose en una unidad por cada cli
 ### Q3. ¿Por qué no se puede afirmar que un cálculo ausente tarda 0 ms? ¿Por qué dos mediciones del mismo cálculo pueden ser diferentes?
 
 ## Tabla A. Ejecuciones adicionales tras cinco clics
-|Fase   | App   | calculate   | Summary  | ProductList  |
-|---|---|---|---|---|
-| Inicial  |   |   |   |   |
-| memo en ambos hijos  |   |   |   |   |
-| + useMemo  |   |   |   |   |
-| + useCallback  |   |   |   |   |
+
 
 ## Tabla B. Tiempos de cálculo en milisegundos
 
-| Fase  | Primer cálculo  | Tiempos de los 5 clics  | Media(ms)  |
-|---|---|---|---|
-| Inicial  |   |   |   |
-| memo  |   |   |   |
-| +useMemo  |   |   |   |
-| +useCallback  |   |   |   |
 
 ### Recarga, pulsa Cambiar padre +1 y observa Render Summary. Cambia la categoría: debe actualizarse. ¿Por qué? category es una cadena y su valor cambia únicamente al seleccionar otra categoría
 
