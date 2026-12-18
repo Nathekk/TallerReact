@@ -1,4 +1,4 @@
-import {useState, useEffect, Profiler, memo, useMemo} from 'react';
+import {useState, useEffect, Profiler, memo, useMemo, useCallback} from 'react';
 import type {ProfilerOnRenderCallback} from 'react';
 import {Global} from '@emotion/react';
 import {globalStyles, Layout, Header, Section, Controls, Stats, Button, Select, Input, ProductRow} from './styles';
@@ -39,7 +39,8 @@ const Summary = memo(function Summary({category}: SummaryProps) {
     </Section>;
 });
 
-const ProductList = memo(function ProductList({items, onAdd}: ProductListProps) {    console.count('Render ProductList');
+const ProductList = memo(function ProductList({items, onAdd}: ProductListProps) {
+    console.count('Render ProductList');
     return <Section><h2>Productos (primeros 8)</h2>{items.slice(0, 8).map(p => <ProductRow
         key={p.id}><span>{p.name} · {p.price} €</span><Button onClick={() => onAdd(p.id)}>Añadir</Button></ProductRow>)}
     </Section>;
@@ -91,7 +92,7 @@ export default function App() {
     }, [clock]);
     console.count('Render App');
     const result = useMemo(() => calculate(PRODUCTS, category), [category]);
-    const add = (id: number) => setCart(previous => [...previous, id]);
+    const add = useCallback((id: number) => setCart(previous => [...previous, id]), []);
     return <Layout><Global styles={globalStyles}/><Header><small>LABORATORIO REACT / RENDIMIENTO</small><h1>Catálogo de
         productos</h1><p>El reloj modifica el padre, pero no el catálogo.</p></Header><Controls><Button
         onClick={() => setSeconds(s => s + 1)}>Cambiar padre +1</Button><Button
@@ -103,6 +104,5 @@ export default function App() {
         cálculo (no tiempo de render)</small><h2>{result.ms.toFixed(2)} ms</h2></Section></Stats><p>Abre la consola
         (F12). Los contadores muestran ejecuciones, no cambios visuales.</p><Profiler id="Summary"
                                                                                       onRender={profile}><Summary
-        category={category}/></Profiler><Profiler id="ProductList" onRender={profile}><ProductList items={result.items}
-                                                                                                   onAdd={add}/></Profiler><SearchBox/></Layout>;
+        category={category}/></Profiler><Profiler id="ProductList" onRender={profile}><ProductList items={result.items} onAdd={add}/></Profiler><SearchBox/></Layout>;
 }
