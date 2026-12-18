@@ -27,7 +27,7 @@ function calculate(products: Product[], category: string) {
     const items = products.filter(p => category === 'Todos' || p.category === category);
     // Carga artificial y determinista para el taller. No usar en producción.
     let checksum = 0;
-    for (let i = 0; i < 410000; i++) checksum += Math.sqrt((i % 997) + items.length);
+    for (let i = 0; i < 1200000000; i++) checksum += Math.sqrt((i % 997) + items.length);
     const total = items.reduce((sum, p) => sum + p.price, 0);
     console.timeEnd('Catálogo');
     return {items, total, checksum: Math.round(checksum), ms: performance.now() - start};
@@ -39,12 +39,11 @@ const Summary = memo(function Summary({category}: SummaryProps) {
     </Section>;
 });
 
-function ProductList({items, onAdd}: ProductListProps) {
-    console.count('Render ProductList');
+const ProductList = memo(function ProductList({items, onAdd}: ProductListProps) {    console.count('Render ProductList');
     return <Section><h2>Productos (primeros 8)</h2>{items.slice(0, 8).map(p => <ProductRow
         key={p.id}><span>{p.name} · {p.price} €</span><Button onClick={() => onAdd(p.id)}>Añadir</Button></ProductRow>)}
     </Section>;
-}
+});
 
 function SearchBox() {
     const [query, setQuery] = useState('');
