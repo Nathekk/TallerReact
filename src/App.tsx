@@ -1,4 +1,4 @@
-import {useState, useEffect, Profiler, memo} from 'react';
+import {useState, useEffect, Profiler, memo, useMemo} from 'react';
 import type {ProfilerOnRenderCallback} from 'react';
 import {Global} from '@emotion/react';
 import {globalStyles, Layout, Header, Section, Controls, Stats, Button, Select, Input, ProductRow} from './styles';
@@ -90,7 +90,7 @@ export default function App() {
         return () => clearInterval(id);
     }, [clock]);
     console.count('Render App');
-    const result = calculate(PRODUCTS, category);
+    const result = useMemo(() => calculate(PRODUCTS, category), [category]);
     const add = (id: number) => setCart(previous => [...previous, id]);
     return <Layout><Global styles={globalStyles}/><Header><small>LABORATORIO REACT / RENDIMIENTO</small><h1>Catálogo de
         productos</h1><p>El reloj modifica el padre, pero no el catálogo.</p></Header><Controls><Button
